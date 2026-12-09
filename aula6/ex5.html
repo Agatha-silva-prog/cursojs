@@ -4,8 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(41 41 41);
+            color: white;
+            font-size: 1.3em;
+        }
+        div{
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+    </style>
 </head>
 <body>
-    <p></p>
+    <p>Iniciando estudos em DOM</p>
+    <p class="texto" >Lorem ipsum dolor sit, amet consectetur adipisicing elit. Mollitia ratione, consequatur optio quis modi odio ullam eaque doloremque vitae accusamus est! Voluptatum nulla voluptatem dolor sunt natus officia nemo cum!</p>
+    <div id="d1">Clique em mim</div>
+    <div id="d2">testesteteste</div>
+    <script>
+        var p1 = document.getElementsByTagName("p")[0]
+        window.document.write('esta escrito assim: '+p1.innerText)
+        p1.style.color= 'magenta'
+        
+        var div=document.getElementById("d1")
+        document.write(' '+div.innerHTML)
+        div.style.margin= '100px'
+
+        //var div = window.document.querySelector('div#d2')
+
+        var text = document.getElementsByClassName("texto")[0]
+        window.document.write(' '+ text.innerHTML)
+        
+
+
+    </script>
 </body>
 </html>
