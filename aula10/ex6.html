@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(41 41 41);
+            color: rgb(255, 255, 255);
+        }
+        div#area{
+            background-color: aquamarine;
+            color: black;
+            padding: 5px;
+            width: 50%;
+            height: 200px;
+            text-align: center;
+            line-height: 200px;
+            margin: auto;
+            margin-top:200px ;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="area">  
+        Interaja...
+    </div>
+    
+
+
+
+
+    <script>
+        var a = window.document.getElementById('area')
+        a.addEventListener('click', cor)
+        a.addEventListener('mouseenter', entrar)
+        a.addEventListener('mouseleave', sair)
+
+
+        function entrar() {
+            if (a.innerText = 'Interaja...') {
+            a.innerText = 'Entrou!' }
+         
+                
+            
+
+        }
+       function sair(){
+        if (a.innerText='Entrou!'){
+            a.innerText='Interaja...'
+            a.style.background = 'aquamarine'
+            
+        }
+       }
+        function cor(){
+            if (a.style.background = 'aquamarine') { 
+            a.style.background = 'white'
+            
+        }
+        
+
+        }
+        
+
+    </script>
+</body>
+</html>
