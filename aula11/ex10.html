@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(41 41 41);
+            color: white;
+        }
+        main{
+            background-color: white;
+            color: black;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid black;
+            max-width: 800px;
+            margin: auto;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        img{
+            width: 20%;
+        }
+
+    </style>
+</head>
+
+<body>
+    <h1>Medidor de velocidade</h1>
+
+    <main>
+        <img src="imagens/â__Pngtreeâ__3d icon of circular speed_23396766.png" alt="placa de velocidade 60 Km por hora">
+        <br>
+        <input type="number" name="velocidade" id="velocidade" placeholder="km/h" >
+        <input type="button" value="confirma" onclick="velocidade()">
+        <div>
+        <p id="p1"> Velocidade </p>
+        <p id="p2"> Acima ou abaixo</p>
+        
+    </div>
+    </main>
+
+
+    <script>
+        function velocidade(){ 
+        var vel = document.getElementById('velocidade')
+        var tex1 = document.getElementById('p1')
+        var tex2 = document.getElementById('p2')
+        
+
+        var resp = Number(vel.value)
+tex1.innerText = `A velocidade do seu carro é de ${resp} Km/h`
+
+if (vel > 60) { 
+    tex2.innerText = "Você ultrapassou o limite de velocidade e receberá uma multa"  }
+else {
+    tex2.innerText="Dentro do limite de velocidade"
+}
+ }
+    </script>
+</body>
+</html>
