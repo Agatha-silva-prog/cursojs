@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+        }
+        main{
+            margin: auto;
+            display: block;
+            background-color: white;
+            width: 50%;
+            border-radius: 5px;
+            padding: 10px;
+            color: rgb(41 41 41);
+        }
+        
+        h1,main,p{
+            text-align: center;
+        }
+        h1,p{ 
+            padding: 5px;
+        }
+        h1{
+            margin-top: 40px;
+        }
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            
+        }
+
+    </style>
+</head>
+
+<body>
+    
+    <h1>Hora do dia</h1>
+    <main>
+        <p id="tempotxt" >Agora são X horas</p>
+        <img src="#" alt="imagem da hora do dia">
+    </main>
+    <p>curso em video</p>
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        var hora = new Date()
+        var horaD = hora.getHours()
+        var minuto = new Date()
+        var minutoD = minuto.getMinutes()
+
+        var texto = document.getElementById('tempotxt')
+        texto.innerText= `Agora são ${horaD}:${minutoD} horas`
+
+        if (horaD >=5 && horaD <=12.00) {
+            document.body.style.background ='rgb(230, 220, 165)'
+            document.body.img.scr = 'imagens/pexels-clive-kim-2523249-4150115.jpg'
+
+        } else if (horaD >=12.01 && horaD <=19){
+            document.body.style.background ='rgba(218, 84, 23, 0.911)'
+            document.body.img.scr = 'imagens/pexels-clive-kim-2523249-4150115.jpg'
+
+        } else {
+            document.body.style.background ='rgba(29, 27, 26, 0.911)'
+
+        }
+
+
+    </script>
+</body>
+</html>
