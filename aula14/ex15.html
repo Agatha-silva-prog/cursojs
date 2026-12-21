@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>idade</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        body{
+            background-color: rgb(98, 0, 211);
+
+        }
+        main{
+            background-color: white;
+            width: 50%;
+            margin: auto;
+            margin-top: 5%;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        h1{
+
+        }
+        h1,footer{
+            text-align: center;
+            color: white;
+            margin-top: 5%;
+        }
+        p{
+            padding: 5px;
+        }
+        p#recebe{
+            padding-top: 20px;
+            text-align: center;
+
+        }
+        img{
+            margin: auto;
+            display: block;
+            text-align: center;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+        }
+        
+
+    </style>
+</head>
+
+<body>
+    <h1>Verificador de idade</h1>
+    <main >
+
+        <div id="texto">
+    
+            <p>Ano de nascimento: <input type="number" name="" id="nascimento"></p>
+            <p>Sexo: <input type="radio" name="sexo" id=""  class="sex" value="masc">Masculino
+            <input type="radio" name="sexo" class="sex" value="fem">Feminino</p>
+
+            <p><input type="button" value="Enviar" onclick="calcIdade()"></p>
+            <p id="recebe">Preencha os dados acima para receber o resultado!</p>
+        </div>  
+
+        <div id="imagem">
+            <img src="" alt="">
+    
+        </div>
+    </main>
+    <footer>curso em video</footer>
+
+
+    <script>
+        function calcIdade(){
+            var ano = document.getElementById('nascimento')
+            var an = new Date()
+            var anAtual = an.getFullYear()
+            var idade = anAtual - ano
+
+            var pessoa = document.getElementsByClassName('sex')
+             if (idade >= 60 && pessoa == 'fem'){
+
+             } else if (idade <= 59 && idade >= 20 && pessoa == 'fem'){
+
+             } else if (idade <=19 && idade >= 13 && pessoa == 'fem') {
+
+             } else if(idade <=12 && idade > 0 && pessoa == 'fem'){
+
+
+             } else if(idade <=12 && idade > 0 && pessoa == 'masc'){
+
+             } else if (idade <=19 && idade >= 13 && pessoa == 'masc'){
+
+             } else if (idade <= 59 && idade >= 20 && pessoa == 'masc'){
+
+             } else if (idade >= 60 && pessoa == 'masc'){
+             
+             } else //(idade <=0)
+                {
+
+             }
+
+
+        }
+
+
+
+    </script>
+</body>
+</html>
