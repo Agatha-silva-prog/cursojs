@@ -57,10 +57,10 @@
         <div id="texto">
     
             <p>Ano de nascimento: <input type="number" name="" id="nascimento"></p>
-            <p>Sexo: <input type="radio" name="sexo" id=""  class="sex" value="masc">Masculino
-            <input type="radio" name="sexo" class="sex" value="fem">Feminino</p>
+            <p>Sexo: <input type="radio" name="sexo" id="sex"  class="sex" value="masc">Masculino
+            <input type="radio" name="sexo" class="sex" value="fem" id="sex">Feminino</p>
 
-            <p><input type="button" value="Enviar" onclick="calcIdade()"></p>
+            <p><input type="button" value="Enviar" name="sexo" onclick="calcIdade()"></p>
             <p id="recebe">Preencha os dados acima para receber o resultado!</p>
         </div>  
 
@@ -74,32 +74,48 @@
 
     <script>
         function calcIdade(){
-            var ano = document.getElementById('nascimento')
+            var ano = document.getElementById('nascimento').value
             var an = new Date()
             var anAtual = an.getFullYear()
             var idade = anAtual - ano
 
-            var pessoa = document.getElementsByClassName('sex')
+            var pessoa = document.querySelector('input[name="sexo"]:checked').value
              if (idade >= 60 && pessoa == 'fem'){
-
+                var text = document.getElementById('recebe')   
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
+                
              } else if (idade <= 59 && idade >= 20 && pessoa == 'fem'){
-
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
+                
              } else if (idade <=19 && idade >= 13 && pessoa == 'fem') {
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
 
              } else if(idade <=12 && idade > 0 && pessoa == 'fem'){
-
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
 
              } else if(idade <=12 && idade > 0 && pessoa == 'masc'){
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
 
              } else if (idade <=19 && idade >= 13 && pessoa == 'masc'){
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
 
              } else if (idade <= 59 && idade >= 20 && pessoa == 'masc'){
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
 
              } else if (idade >= 60 && pessoa == 'masc'){
-             
-             } else //(idade <=0)
-                {
+                var text = document.getElementById('recebe')
+                text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
 
+             } else // (idade <=0)
+                {
+                var text = document.getElementById('recebe')
+                text.innerText = 'Dados inválidos, reinicie a página e tente novamente'
              }
 
 
