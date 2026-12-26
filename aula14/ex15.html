@@ -11,10 +11,11 @@
         }
         body{
             background-color: rgb(98, 0, 211);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
 
         }
         main{
-            background-color: white;
+            background-color: rgb(252, 246, 239);
             width: 50%;
             margin: auto;
             margin-top: 5%;
@@ -24,10 +25,23 @@
         h1{
 
         }
-        h1,footer{
+        h1,footer,a{
             text-align: center;
             color: white;
             margin-top: 5%;
+        }
+        a{
+            background-color: white;
+            color: black;
+            text-decoration: none;
+            padding: 2px;
+            border-radius: 5px;
+        }
+        a:hover{
+            text-decoration: underline;
+            
+            background-color: transparent;
+            color: white;
         }
         p{
             padding: 5px;
@@ -39,13 +53,21 @@
         }
         img{
             margin: auto;
-            display: block;
+            display:block ;
             text-align: center;
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+            border: 1px solid black;
         }
-        
+        label{
+            text-decoration: underline;
+            margin-right: 10px;
+        }
+        input#enviar{
+            width: 100%;
+            height: 30px;
+        }
         
 
     </style>
@@ -57,21 +79,27 @@
 
         <div id="texto">
     
-            <p>Ano de nascimento: <input type="number" name="" id="nascimento"></p>
-            <p>Sexo: <input type="radio" name="sexo" id="sex"   value="masc"> Masculino
-            <input type="radio" name="sexo"  value="fem" id="sex"> Feminino
-            <input type="radio" name="sexo"  id="sex" value="nb">Prefiro não identificar            </p>
+            <p>Ano de nascimento: <input type="number" name="" id="nascimento" ></p>
 
-            <p><input type="button" value="Enviar" name="sexo" onclick="calcIdade()"></p>
+            <p>Sexo: <br> <input type="radio" name="sexo" id="sex"   value="masc"> 
+            <label for="masc">Masculino</label>
+            <br>
+            <input type="radio" name="sexo"  value="fem" id="sex"> 
+            <label for="fem">Feminino</label>
+            <br>
+            <input type="radio" name="sexo"  id="sex" value="nb">
+            <label for="nb">Prefiro não identificar</label></p>
+
+            <p><input type="button" value="Enviar" name="sexo" id="enviar" onclick="calcIdade()"></p>
             <p id="recebe">Preencha os dados acima para receber o resultado!</p>
         </div>  
 
-        <div id="imagem">
-            <img src="istockphoto-1162198273-612x612.jpg" alt="">
+        <div >
+            <img src="istockphoto-1162198273-612x612.jpg" alt="" id="imagem">
     
         </div>
     </main>
-    <footer>curso em video</footer>
+    <footer>criado por <a href="https://github.com/Agatha-silva-prog/cursojs">Agatha silva</a> para o curso em video</footer>
 
 
     <script>
@@ -79,84 +107,109 @@
             var ano = document.getElementById('nascimento').value
             var an = new Date()
             var anAtual = an.getFullYear()
-            var idade = anAtual - ano
+            var idade = anAtual - ano 
 
             var pessoa = document.querySelector('input[name="sexo"]:checked').value
             //feminino
              if (idade >= 60 && pessoa == 'fem'){
                 var text = document.getElementById('recebe')   
                 text.innerText=`Uma mulher que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
-                image.src="pexels-xperimental-6933789.jpg"
+                var image = document.getElementById('imagem')
+                 image.style.display = "block"
+                 image.setAttribute('src','pexels-xperimental-6933789.jpg')
+                
+               
 
              } else if (idade <= 59 && idade >= 20 && pessoa == 'fem'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma mulher que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="pexels-marcus-aurelius-6787568.jpg"
+                
 
              } else if (idade <=19 && idade >= 13 && pessoa == 'fem') {
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma moça que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="pexels-abhijith-ts-33843905-13594602.jpg"
+                
 
              } else if(idade <=12 && idade > 0 && pessoa == 'fem'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma garota que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="pexels-bigshowlamar-19458591.jpg"
+                
 
                 //masculino
              } else if(idade <=12 && idade > 0 && pessoa == 'masc'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Um garoto que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="pexels-nguy-n-van-minh-v-ng-73329638-8687788.jpg"
+                
 
              } else if (idade <=19 && idade >= 13 && pessoa == 'masc'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Um rapaz que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                 image.style.display = "block"
                 image.src="pexels-adil0day-3520358.jpg"
+                
 
              } else if (idade <= 59 && idade >= 20 && pessoa == 'masc'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Um homem que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="pexels-silverkblack-39853123.jpg"
+                
 
              } else if (idade >= 60 && pessoa == 'masc'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Um homem que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="pexels-serrot-37316860.jpg"
+                
 
                 //não identificado
 
                 } else if(idade <=12 && idade > 0 && pessoa == 'nb'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma criança que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="kids-child-icon-free-vector.jpg"
+                
 
              } else if (idade <=19 && idade >= 13 && pessoa == 'nb'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="teenager-female.jpg"
+                
 
              } else if (idade <= 59 && idade >= 20 && pessoa == 'nb'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem')
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
                 image.src="istockphoto-2109330635-612x612.jpg"
+                
 
              } else if (idade >= 60 && pessoa == 'nb'){
                 var text = document.getElementById('recebe')
                 text.innerText=`Uma pessoa que nasceu em ${ano} tem ${idade} anos de idade`
-                var image = document.getElementById=('imagem') 
+                var image = document.getElementById('imagem') 
+                image.style.display = "block"
                 image.src="elderly-person.jpg"
+               
                 
 
              } 
@@ -169,9 +222,13 @@
                 {
                 var text = document.getElementById('recebe')
                 text.innerText = 'Dados inválidos, tente novamente'
-                var image = document.getElementById='imagem'
+                var image = document.getElementById('imagem')
+                image.style.display = "block"
+                image.src="istockphoto-1162198273-612x612.jpg"
+               
                 
              }
+             
 
 
         }
